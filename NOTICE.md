@@ -1,6 +1,6 @@
 # Attribution and scope
 
-Basalt-Sim is an independent simulator. The proposed MIT grant for its contributors' work is in [LICENSE](LICENSE). The release candidate is pending maintainer approval.
+Basalt-Sim is an independent simulator. Contributors' work is licensed under the [MIT License](LICENSE).
 
 The optional adapters in `cuda.py`, `ops.py`, `search.py`, `kernel.py` and `batch.py` recognize Basalt function names, signatures, loop bounds and small source patterns. The capture, tape, virtual session and tuning adapters describe compatible layouts and assumptions. They include no inference engine, trained weights or real captures. The arithmetic examples in [llm.cu](examples/llm.cu) are standalone examples.
 
