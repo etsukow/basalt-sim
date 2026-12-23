@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "description": "Synthetic hybrid reconstruction, two layers",
+  "link_gb_s": 12,
+  "resident_mib": {
+    "cpu": 12000,
+    "main": 8000,
+    "side": 3000
+  },
+  "widths": [
+    {
+      "wait_us": [
+        40,
+        30
+      ],
+      "branch_us": 95,
+      "receive_us": 42,
+      "upload_bytes": 500,
+      "download_bytes": 16384
+    },
+    {
+      "wait_us": [
+        90,
+        80
+      ],
+      "branch_us": 180,
+      "receive_us": 85,
+      "upload_bytes": 500,
+      "download_bytes": 32768
+    }
+  ],
+  "cases": {
+    "example": {
+      "width": 1.75,
+      "windows": 100,
+      "tokens": 150,
+      "total_us": 650,
+      "verify_us": 550
+    }
+  }
+}

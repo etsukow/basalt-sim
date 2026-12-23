@@ -1,0 +1,11 @@
+{
+    "device": {
+        "sms": 32, "threads_per_sm": 1536, "blocks_per_sm": 16,
+        "registers_per_sm": 65536, "shared_per_sm": 102400,
+        "clock_ghz": 2.2, "warp_issue_per_cycle": 4,
+        "gb_s": 320, "launch_us": 2,
+        "weights": {"special": 4, "sync": 8, "matrix": 4}
+    },
+    "reference": {"blocks": 512, "threads": 128, "bytes": 786432},
+    "candidate": {"blocks": 256, "threads": 128, "bytes": 786432}
+}

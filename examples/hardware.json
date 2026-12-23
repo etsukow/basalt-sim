@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "description": "Synthetic effective rates",
+  "devices": {
+    "cpu": {
+      "gb_s": 50,
+      "gflops": 500,
+      "capacity_mib": 32768
+    },
+    "main": {
+      "gb_s": 600,
+      "gflops": 24000,
+      "capacity_mib": 16384
+    },
+    "link": {
+      "gb_s": 12,
+      "latency_us": 0
+    },
+    "side": {
+      "gb_s": 220,
+      "gflops": 8000,
+      "capacity_mib": 8192
+    }
+  }
+}

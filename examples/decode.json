@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "description": "Synthetic single batch, one representative decode window",
+  "resident_mib": {
+    "cpu": 16384,
+    "main": 12000,
+    "side": 4000
+  },
+  "cases": {
+    "short": {
+      "windows": 100,
+      "tokens": 180,
+      "proposed": 140,
+      "accepted": 80,
+      "ops": [
+        {
+          "id": "start",
+          "device": "main",
+          "tag": "draft",
+          "us": 250,
+          "ref_gb_s": 600
+        },
+        {
+          "id": "dense",
+          "device": "main",
+          "tag": "dense",
+          "after": [
+            "start"
+          ],
+          "bytes": 600000000,
+          "flops": 3800000000
+        },
+        {
+          "id": "host",
+          "device": "cpu",
+          "tag": "host",
+          "after": [
+            "start"
+          ],
+          "bytes": 55000000
+        },
+        {
+          "id": "send",
+          "device": "link",
+          "tag": "transfer",
+          "after": [
+            "start"
+          ],
+          "bytes": 4096,
+          "traffic_bytes": 4096
+        },
+        {
+          "id": "up",
+          "device": "side",
+          "tag": "up",
+          "after": [
+            "send"
+          ],
+          "bytes": 140000000,
+          "flops": 1200000000
+        },
+        {
+          "id": "return",
+          "device": "link",
+          "tag": "transfer",
+          "after": [
+            "up"
+          ],
+          "bytes": 65536,
+          "traffic_bytes": 65536
+        },
+        {
+          "id": "finish",
+          "device": "main",
+          "tag": "output",
+          "after": [
+            "dense",
+            "host",
+            "return"
+          ],
+          "us": 180,
+          "overhead_us": 5
+        }
+      ]
+    }
+  }
+}
